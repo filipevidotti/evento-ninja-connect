@@ -4,70 +4,60 @@
 
 **URL**: https://lovable.dev/projects/187638c2-a0f9-4db6-b775-f0578bcca2b5
 
-## How can I edit this code?
+## Como funciona o consumo de dados?
 
-There are several ways of editing your application.
+A partir da versão atual, o projeto **não utiliza mais dados mockados**. Todas as operações de eventos e autenticação agora são realizadas via chamadas REST para uma API externa, utilizando a biblioteca [axios](https://axios-http.com/).
 
-**Use Lovable**
+- O contexto de eventos (`EventContext`) e autenticação (`AuthContext`) foram adaptados para consumir endpoints REST.
+- Os dados são carregados, criados, atualizados e removidos diretamente na API, garantindo maior integração e escalabilidade.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/187638c2-a0f9-4db6-b775-f0578bcca2b5) and start prompting.
+## Como instalar e rodar o projeto?
 
-Changes made via Lovable will be committed automatically to this repo.
+O projeto depende do Node.js, npm e agora também do axios para requisições HTTP.
 
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
-
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
+## Principais tecnologias utilizadas
 
 - Vite
 - TypeScript
 - React
 - shadcn-ui
 - Tailwind CSS
+- **Axios** (requisições HTTP para API REST)
 
-## How can I deploy this project?
+## Arquitetura Técnica
+- Frontend: React com TypeScript
+- Estilização: TailwindCSS
+- Estado: TanStack Query
+- Roteamento: React Router DOM
+- Validação: Zod
+- UI Components: Radix UI
+- Formulários: React Hook Form
 
-Simply open [Lovable](https://lovable.dev/projects/187638c2-a0f9-4db6-b775-f0578bcca2b5) and click on Share -> Publish.
+## Como configurar a API
 
-## Can I connect a custom domain to my Lovable project?
+No código, altere a constante `API_URL` para o endereço da sua API REST. Exemplo:
 
-Yes, you can!
+## Como funciona a integração com a API?
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+- O projeto faz chamadas HTTP para os endpoints REST definidos na sua API.
+- Exemplos de endpoints utilizados:
+  - `GET /events` para listar eventos
+  - `POST /events` para criar eventos
+  - `GET /applications?userId=...` para listar candidaturas
+  - `POST /applications` para se candidatar a uma função
+  - `PUT /applications/:id` para atualizar o status de uma candidatura
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+Adapte os endpoints conforme a estrutura da sua API.
+
+## Como posso contribuir?
+
+Siga o fluxo padrão de GitHub, Lovable ou Codespaces para editar e enviar suas alterações.
+
+## Como posso publicar ou conectar domínio?
+
+Acesse [Lovable](https://lovable.dev/projects/187638c2-a0f9-4db6-b775-f0578bcca2b5), clique em Share -> Publish ou siga as instruções para conectar um domínio personalizado.
+
+---
+
+**Observação:**  
+Se você estiver migrando de uma versão anterior, remova os dados mockados dos contextos e garanta que todos os métodos estejam utilizando axios para comunicação com a API.

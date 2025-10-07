@@ -1,5 +1,5 @@
-
 import React, { createContext, useContext, useState } from 'react';
+import axios from 'axios';
 
 export interface User {
   id: string;
@@ -38,45 +38,66 @@ export const useAuth = () => {
   return context;
 };
 
-export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  // Usuário mockado sempre logado
-  const [user] = useState<User>({
-    id: '1',
-    name: 'Usuário Demo',
-    email: 'demo@exemplo.com',
-    type: 'freelancer',
-    city: 'São Paulo',
-    phone: '(11) 99999-9999',
-    whatsapp: '(11) 99999-9999',
-    referencePhone: '(11) 88888-8888',
-    rating: 4.5,
-    avatar: '',
-    skills: ['Fotografia', 'Edição'],
-    description: 'Freelancer experiente',
-    courses: [],
-    otherKnowledge: ''
-  });
-  
-  const [loading] = useState(false);
+const API_URL = 'https://sua-api.com'; // Troque pela URL da sua API
 
-  const login = async (): Promise<boolean> => {
-    return true;
+export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [user, setUser] = useState<User | null>(null);
+  const [loading, setLoading] = useState(false);
+
+  const login = async (email: string, password: string, type: 'freelancer' | 'producer'): Promise<boolean> => {
+    setLoading(true);
+    try {
+      const response = await axios.post(`${API_URL}/login`, { email, password, type });
+      setUser(response.data.user);
+      setLoading(false);
+      return true;
+    } catch (error) {
+      setLoading(false);
+      return false;
+    }
   };
 
-  const register = async (): Promise<boolean> => {
-    return true;
+  const register = async (userData: Omit<User, 'id'> & { password: string }): Promise<boolean> => {
+    setLoading(true);
+    try {
+      const response = await axios.post(`${API_URL}/register`, userData);
+      setUser(response.data.user);
+      setLoading(false);
+      return true;
+    } catch (error) {
+      setLoading(false);
+      return false;
+    }
   };
 
   const logout = () => {
-    // Mock - não faz nada
+    setUser(null);
   };
 
-  const updateUser = async (): Promise<boolean> => {
-    return true;
+  const updateUser = async (userData: Partial<User>): Promise<boolean> => {
+    if (!user) return false;
+    setLoading(true);
+    try {
+      const response = await axios.put(`${API_URL}/users/${user.id}`, userData);
+      setUser(response.data.user);
+      setLoading(false);
+      return true;
+    } catch (error) {
+      setLoading(false);
+      return false;
+    }
   };
 
   const refreshUser = async () => {
-    // Mock - não faz nada
+    if (!user) return;
+    setLoading(true);
+    try {
+      const response = await axios.get(`${API_URL}/users/${user.id}`);
+      setUser(response.data.user);
+    } catch (error) {
+      // Trate o erro
+    }
+    setLoading(false);
   };
 
   return (
